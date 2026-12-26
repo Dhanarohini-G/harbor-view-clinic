@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Referral letter{% endblock %}
+{% block main %}
+<article class="sheet letter">
+  <h1>Referral to Eastgate Hospital</h1>
+  <p class="address">2 December 2026<br>To Dr. Ruth Calloway, Hematology<br>Copy to {{ me.patient }}, chart {{ me.chart }}</p>
+  <p>Dear Dr. Calloway,</p>
+  <p>Thank you for seeing {{ me.patient }}, whose iron deficiency is responding well to daily iron. The three reports on chart {{ me.chart }} show the full course. I would value your opinion on the cause.</p>
+  <p>You may hear from our lab about a labeling mix-up in November, so I want to be clear that {{ me.patient.split()[0] }}’s results were not affected. The tube in question belonged to a <strong>patient referred by Dr. Lindqvist on 18 November</strong>, who is patient number 6 on that panel. That sample was drawn again, and the corrected result is filed as the second report on that patient’s own chart.</p>
+  <p>Please call me on extension 212 with any questions.</p>
+  <p class="sign">Dr. Helen Marsh<br><span>Internal medicine, Harbor View Clinic</span></p>
+</article>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block main %}
+<div class="intro stacked"><h1>{{ 'No report has that reference' if is_report else 'This page doesn’t exist' }}</h1>
+<p>{{ 'Check the reference in the address, or open a report from your list.' if is_report else 'The address may be mistyped.' }} <a href="{{ url_for('index') }}">Go to My care</a></p></div>
+{% endblock %}

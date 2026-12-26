@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Our doctors{% endblock %}
+{% block main %}
+<div class="intro stacked"><h1>Our doctors</h1><p>Each doctor’s patients are filed together under one panel number. Have your chart number ready when you call.</p></div>
+<div class="scroll"><table class="doctors">
+  <thead><tr><th>Doctor</th><th>Specialty</th><th>Panel</th><th class="wide">Room</th><th>Phone</th></tr></thead>
+  <tbody>
+  {% for panel, (name, specialty, room, phone) in doctors.items() %}
+  <tr><td class="lead">{{ name }}</td><td>{{ specialty }}</td><td>{{ panel }}</td><td class="wide">{{ room }}</td><td>{{ phone }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

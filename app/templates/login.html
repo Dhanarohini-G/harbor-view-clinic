@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block body_class %}login{% endblock %}
+{% block shell %}
+<main class="entry">
+  <div class="view" aria-hidden="true">
+    <svg viewBox="0 0 700 900" preserveAspectRatio="xMidYMid slice">
+      <rect width="700" height="900" fill="#e6eadb"/>
+      <circle cx="505" cy="285" r="62" fill="#e6b54a"/>
+      <path d="M0 440C90 385 170 372 262 405S430 452 520 402 650 352 700 366V620H0Z" fill="#b9c9b3"/>
+      <path d="M0 505c80-46 190-40 268-8s150 40 232 12 150-26 200-16v140H0Z" fill="#8fa98c"/>
+      <path d="M560 497l7-112h26l7 112Z" fill="#fbf9f0"/><path d="M565 418h30l2 28h-34Z" fill="#48705c"/>
+      <path d="M563 385h34v-7h-34Zm5-7h24v-20h-24Zm-4-20h32l-16-18Z" fill="#24433a"/>
+      <rect y="560" width="700" height="340" fill="#7fa3a0"/>
+      <path d="M0 640c60-14 115-14 175 0s115 14 175 0 115-14 175 0 115 14 175 0v260H0Z" fill="#668f8d"/>
+      <path d="M0 745c60-14 115-14 175 0s115 14 175 0 115-14 175 0 115 14 175 0v155H0Z" fill="#4d7775"/>
+      <path d="M205 652h170l-26 40H232Z" fill="#24433a"/>
+      <path d="M284 470v170H196Z" fill="#fbf9f0"/><path d="M294 502v138h66Z" fill="#dfe5d5"/><path d="M286 462h5v190h-5Z" fill="#24433a"/>
+    </svg>
+  </div>
+  <div class="entry-panel">
+    <p class="brand"><img src="{{ url_for('static', filename='mark.svg') }}" alt="" width="34" height="34">Harbor View Clinic</p>
+    <h1>Your visits and results, in one place</h1>
+    <form method="post">
+      {% if failed %}<p class="error" role="alert">That username and password don’t match. Use the demo account below.</p>{% endif %}
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="none" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="primary">Sign in</button>
+    </form>
+    <div class="demo">
+      <h2>Demo account</h2>
+      <dl><dt>Username</dt><dd>{{ username }}</dd><dt>Password</dt><dd>{{ password }}</dd></dl>
+    </div>
+  </div>
+</main>
+{% endblock %}

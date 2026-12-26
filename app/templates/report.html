@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ r.panel }}{% endblock %}
+{% block main %}
+<article class="sheet">
+  <div class="sheet-top">
+    <div><h1>{{ r.panel }}</h1><p>Report {{ r.number }} on chart {{ r.chart }}, collected {{ r.collected|day }}</p></div>
+    <button class="secondary" onclick="window.print()">Print or save as PDF</button>
+  </div>
+  <dl class="facts">
+    <div><dt>Patient</dt><dd>{{ r.patient }}</dd></div>
+    <div><dt>Date of birth</dt><dd>{{ r.born|day }}</dd></div>
+    <div><dt>Referred by</dt><dd>{{ r.doctor }}</dd></div>
+    <div><dt>Referred on</dt><dd>{{ r.referred|day }}</dd></div>
+    <div><dt>Reference</dt><dd>{{ r.token }}</dd></div>
+  </dl>
+  <div class="scroll"><table>
+    <thead><tr><th>Test</th><th class="num">Result</th><th>Unit</th><th>Usual range</th><th class="gauge-col"><span class="sr">Position in range</span></th><th>Status</th></tr></thead>
+    <tbody>
+    {% for x in r.rows %}
+    <tr><td class="lead">{{ x.test }}</td><td class="num"><b>{{ x.value }}</b></td><td>{{ x.unit }}</td><td>{{ x.limits }}</td>
+      <td class="gauge-col"><span class="gauge" aria-hidden="true"><span style="left:{{ x.zone[0] }}%;width:{{ x.zone[1] }}%"></span><i style="left:{{ x.pos }}%"></i></span></td>
+      <td><span class="status{{ ' off' if x.status != 'In range' }}">{{ x.status }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <section class="note"><h2>Note from {{ r.doctor }}</h2><p>{{ r.note }}</p></section>
+</article>
+{% endblock %}

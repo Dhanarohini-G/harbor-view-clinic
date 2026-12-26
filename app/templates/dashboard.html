@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}My care{% endblock %}
+{% block main %}
+<div class="intro">
+  <h1>Hello, {{ me.patient.split()[0] }}</h1>
+  <dl class="facts">
+    <div><dt>Chart number</dt><dd>{{ me.chart }}</dd></div>
+    <div><dt>Your doctor</dt><dd>{{ me.doctor }}</dd></div>
+    <div><dt>Patient number</dt><dd>{{ me.chart[3:] }}</dd></div>
+    <div><dt>Referred</dt><dd>{{ me.referred|day }}</dd></div>
+  </dl>
+</div>
+
+<section aria-labelledby="visits">
+  <h2 id="visits">Your next two weeks</h2>
+  <ol class="strip">
+    {% for d in days %}
+    <li class="{{ 'visit' if d.visit else 'open' }}{{ ' weekend' if d.weekend }}{{ ' today' if d.today }}">
+      <time datetime="{{ d.date }}"><span>{{ d.date.strftime('%a') }}</span><b>{{ d.date.day }}</b>{% if d.today %}<i>Today</i>{% elif d.visit %}<i>{{ d.date.strftime('%B') }}</i>{% endif %}</time>
+      {% if d.visit %}
+      <div><p class="hour">{{ d.visit.time }}</p><h3>{{ d.visit.title }}</h3><p>{{ d.visit.doctor }}<br>{{ d.visit.place }}</p></div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section aria-labelledby="reports">
+  <h2 id="reports">Lab reports</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Report</th><th>Test</th><th>Collected</th><th class="wide">Reference</th><th><span class="sr">Open</span></th></tr></thead>
+    <tbody>
+    {% for r in reports %}
+    <tr><td>{{ r.number }}</td><td class="lead">{{ r.panel }}</td><td>{{ r.collected|day }}</td><td class="wide">{{ r.token }}</td>
+      <td class="end"><a href="{{ url_for('report', token=r.token) }}" aria-label="View report {{ r.number }}">View report</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<section class="letter-link" aria-labelledby="letters">
+  <h2 id="letters">Letters</h2>
+  <p><a href="{{ url_for('letter') }}">Referral to Eastgate Hospital</a><br>From Dr. Helen Marsh, 2 December 2026. You were sent a copy.</p>
+</section>
+{% endblock %}
